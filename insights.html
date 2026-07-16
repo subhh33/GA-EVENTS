@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zingroll Analytics — User Insights</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="topnav">
+  <div class="brand">Zingroll Analytics</div>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/live.html">Live Events</a>
+    <a href="/insights.html" class="active">User Insights</a>
+    <a href="/database.html">Database</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">connecting…</span></div>
+</div>
+
+<main>
+  <div class="kpi-row">
+    <div class="tile">
+      <div class="label">Paid users</div>
+      <div class="value" id="kpiPaidUsers">—</div>
+      <div class="sub">have a completed purchase</div>
+    </div>
+    <div class="tile">
+      <div class="label">Free users</div>
+      <div class="value" id="kpiFreeUsers">—</div>
+      <div class="sub">active, never purchased</div>
+    </div>
+    <div class="tile">
+      <div class="label">Avg time spent — paid</div>
+      <div class="value" id="kpiAvgPaid" style="font-size:22px">—</div>
+      <div class="sub">per user, last 30 days</div>
+    </div>
+    <div class="tile">
+      <div class="label">Watched video after payment</div>
+      <div class="value" id="kpiWatchedAfter" style="font-size:22px">—</div>
+      <div class="sub" id="kpiWatchedAfterSub">&nbsp;</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Video engagement after payment</h3>
+      <span class="card-note">of paying users, last 30 days · funnel order, not ranked by size</span>
+    </div>
+    <div class="chart-med"><canvas id="funnelChart"></canvas></div>
+    <table class="data-table" id="funnelTable" style="margin-top:8px">
+      <thead><tr><th>Stage</th><th>Users</th><th>% of paid users</th></tr></thead>
+      <tbody id="funnelBody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Top 100 paid power users</h3>
+      <span class="card-note">ranked by time spent · last 30 days · session ends after 3 min with no event</span>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width:32px">#</th><th>User ID</th><th>Platform</th><th>Time spent</th><th>Sessions</th><th>Events</th><th>Last active</th></tr>
+      </thead>
+      <tbody id="paidBody"></tbody>
+    </table>
+    <div class="empty-note" id="paidEmpty" style="display:none">No paid users found in this window.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Top 100 free power users</h3>
+      <span class="card-note">ranked by time spent · last 30 days · session ends after 3 min with no event</span>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width:32px">#</th><th>User ID</th><th>Platform</th><th>Time spent</th><th>Sessions</th><th>Events</th><th>Last active</th></tr>
+      </thead>
+      <tbody id="freeBody"></tbody>
+    </table>
+    <div class="empty-note" id="freeEmpty" style="display:none">No free users found in this window.</div>
+  </div>
+</main>
+
+<script src="/shared.js"></script>
+<script src="/insights.js"></script>
+</body>
+</html>
